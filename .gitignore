@@ -1,0 +1,23 @@
+# Personal files: each installation has its own, and they never go to git
+secrets/
+profile.json
+*.log
+logs/
+data/
+*.dpapi
+*.dpapi.new
+*.key.json
+.env
+
+# Built or downloaded: made again on every install
+web/dist/
+web/src/config.js
+app/
+node/
+node_modules/
+dashboard/preview/shots/
+
+# Hers, made during the install (מדריך התקנה): never tracked, so updates stay fast-forward
+שאלון הקמה.md
+שינויים מקומיים.md
+import/

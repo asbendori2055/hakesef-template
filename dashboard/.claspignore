@@ -1,0 +1,6 @@
+# Only Code.gs and Index.html (and appsscript.json, if present) belong in the Apps Script project.
+# Local-only folders: never push them.
+backup/**
+preview/**
+**/*.png
+**/*.md

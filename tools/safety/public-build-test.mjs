@@ -1,0 +1,125 @@
+// Test of the public Telegram page build: build-web.mjs --public, tools/public-fixes.mjs and scan-web.mjs agree.
+//   node tools/safety/public-build-test.mjs        prints PUBLIC_BUILD_TEST_OK n/n, exit 1 on any failure
+// A. On a FAKE private install (under %TEMP%): its "merchant" is a display name the owner's Index.html carries and the
+//    public fixes remove (picked at runtime, never printed or written outside %TEMP%), plus a reviewed generic word.
+//    The public build must scan clean with scan-web (and with scan-folder given the same generic words and REVIEWED),
+//    the plain build must fail, and a planted personal name must fail even a public build.
+// B. On this install's own details (the main checkout's profile.json and secrets/), when they are there: the public build
+//    scans to 0 with scan-web alone, the plain build does not. Only counts are printed.
+// In the public template tools/public-fixes.mjs is not there; then this test only says so and passes.
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, readFileSync, existsSync, appendFileSync } from 'node:fs';
+import { join, dirname, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const REPO = fileURLToPath(new URL('../../', import.meta.url));
+const FIXES_FILE = join(REPO, 'tools', 'public-fixes.mjs');
+if (!existsSync(FIXES_FILE)) { console.log('public-build-test: tools/public-fixes.mjs is not here (the template): nothing to test'); console.log('PUBLIC_BUILD_TEST_OK 0/0'); process.exit(0); }
+const { INDEX_FIXES, REVIEWED, applyIndexFixes } = await import(pathToFileURL(FIXES_FILE).href);
+
+const temps = [];
+const tmp = (p) => { const d = mkdtempSync(join(tmpdir(), p)); temps.push(d); return d; };
+let pass = 0, fail = 0;
+function ok(cond, name) { if (cond) pass++; else { fail++; console.error('FAIL ' + name); } }
+const w = (p, data) => { mkdirSync(dirname(p), { recursive: true }); writeFileSync(p, data); };
+const node = (args, env = {}) => spawnSync(process.execPath, args, { cwd: REPO, encoding: 'utf-8', env: { ...process.env, ...env } });
+
+// no machine-wide git identity in the fake install's terms (part A)
+const emptyGit = join(tmp('pb-git-'), 'empty.gitconfig');
+writeFileSync(emptyGit, '');
+const FAKE_ENV = { GIT_CONFIG_GLOBAL: emptyGit, GIT_CONFIG_NOSYSTEM: '1', TEMPLATE_PRIVATE_SOURCE: '', SCAN_EXTRA_TERMS: '' };
+const API = "API_URL: 'https://script.google.com/macros/s/AKfycb" + 'TestOnlyNotARealDeployment0123' + "/exec'";
+
+try {
+  // ---- the fixes themselves
+  const index = readFileSync(join(REPO, 'dashboard', 'Index.html'), 'utf-8');
+  // since 21.12.2026 the owner's display names, links and fees live in her profile ("display"), not in Index.html: nothing left to fix
+  ok(INDEX_FIXES.length === 0 && applyIndexFixes(index) === index, 'Index.html needs no fixes (the owner\'s own lists are in her profile)');
+  ok(/var FULL_NAMES = \{\};/.test(index) && /var ETF_FEE = \{\};/.test(index) && /function useDisplay\(/.test(index), 'Index.html keeps only generic lists and reads hers from the profile');
+  let threw = false; try { applyIndexFixes('<html>nothing to fix</html>', [[/FULL_NAMES/, '', 'a test fix']]); } catch { threw = true; }
+  ok(threw, 'a fix that no longer matches stops the build');
+  ok(Array.isArray(REVIEWED) && REVIEWED.every((a) => a.kind && (a.value != null || a.path)), 'REVIEWED entries have a kind and a value or a path');
+
+  // make-template takes both from the shared module, and does not ship it
+  const mt = readFileSync(join(REPO, 'tools', 'make-template.mjs'), 'utf-8');
+  ok(/import \{ INDEX_FIXES, REVIEWED \} from "\.\/public-fixes\.mjs"/.test(mt), 'make-template imports INDEX_FIXES and REVIEWED');
+  ok(/\.\.\.INDEX_FIXES\.map\(/.test(mt) && !/\["dashboard\/Index\.html", \//.test(mt), 'make-template has no Index.html fixes of its own');
+  ok(/\/\^tools\\\/public-fixes\\\.mjs\$\//.test(mt), 'make-template excludes tools/public-fixes.mjs from the template');
+  ok(!/const REVIEWED = /.test(mt), 'make-template has no REVIEWED list of its own');
+
+  // ---- two builds
+  const out = tmp('pb-dist-');
+  const PUB = join(out, 'pub'), RAW = join(out, 'raw');
+  let r = node(['tools/build-web.mjs', '--public', '--out', PUB]);
+  ok(r.status === 0 && /public build: \d+ fixes applied/.test(r.stdout), 'build-web --public builds');
+  r = node(['tools/build-web.mjs', '--out', RAW]);
+  ok(r.status === 0, 'build-web (plain) builds');
+  ok(node(['tools/build-web.mjs', '--public', '--check', '--out', PUB]).status === 0, '--public --check accepts a public build');
+  ok(node(['tools/build-web.mjs', '--check', '--out', PUB]).status === 1, '--check (plain) rejects a public build');
+  ok(node(['tools/build-web.mjs', '--public', '--check', '--out', RAW]).status === 1, '--public --check rejects a plain build');
+  const pubHtml = readFileSync(join(PUB, 'index.html'), 'utf-8');
+  ok(pubHtml.includes('GENERATED by tools/build-web.mjs --public'), 'the public page says it is a public build');
+  for (const d of [PUB, RAW]) { const f = join(d, 'config.js'); writeFileSync(f, readFileSync(f, 'utf-8').replace(/API_URL:\s*'[^']*'/, API)); }
+
+  // ---- A: a fake install, and a merchant of hers that got into a page (planted in a copy of the plain build)
+  const rawApp = readFileSync(join(RAW, 'app.js'), 'utf-8'), pubApp = readFileSync(join(PUB, 'app.js'), 'utf-8');
+  ok(rawApp === pubApp, 'the plain and the public build carry the same app.js (nothing personal to take out)');
+  const removed = 'מאפיית ' + 'הדוגמה ' + 'הקטנה';
+  const reviewedWord = REVIEWED.find((a) => a.kind === 'merchant' && !a.path && a.value && pubApp.includes(a.value))?.value;
+  const RAWP = tmp('pb-rawp-');
+  for (const f of ['index.html', 'app.js', 'config.js']) w(join(RAWP, f), readFileSync(join(RAW, f)));
+  appendFileSync(join(RAWP, 'app.js'), "\nvar X = '" + removed + "';\n");
+  ok(!!reviewedWord, 'found a reviewed generic word that the public page carries');
+  const fake = tmp('pb-src-');
+  const fakeName = 'זלמנו' + 'ביץ';
+  w(join(fake, 'profile.json'), JSON.stringify({ displayName: fakeName }));
+  w(join(fake, 'secrets', 'output', 't.json'), JSON.stringify([{ description: removed, chargedAmount: -1 }, { description: reviewedWord, chargedAmount: -1 }]));
+  const scanWeb = (dist, src) => node(['tools/safety/scan-web.mjs', '--dist', dist, '--source', src], FAKE_ENV);
+  r = scanWeb(PUB, fake);
+  ok(r.status === 0 && /files clean/.test(r.stdout), 'A: the public build scans clean');
+  ok(/[1-9]\d* hit\(s\) on reviewed generic words/.test(r.stderr), 'A: the reviewed generic word is dropped by REVIEWED, not missed');
+  r = scanWeb(RAW, fake);
+  ok(r.status === 0, 'A: the plain build scans clean too');
+  r = scanWeb(RAWP, fake);
+  ok(r.status === 1 && /app\.js:\d+  merchant/.test(r.stderr), 'A: a plain build with her merchant in it fails');
+  ok(/not built with --public/.test(r.stderr), 'A: the failure says to build with --public');
+  ok(!r.stderr.includes(removed) && !r.stdout.includes(removed), 'A: the value is never printed');
+  const planted = tmp('pb-plant-');
+  for (const f of ['index.html', 'app.js', 'config.js']) w(join(planted, f), readFileSync(join(PUB, f)));
+  appendFileSync(join(planted, 'app.js'), '\n// ' + fakeName + '\n');
+  r = scanWeb(planted, fake);
+  ok(r.status === 1 && /app\.js:\d+  personal name/.test(r.stderr), 'A: a personal name planted in a public build fails');
+  r = node(['tools/safety/scan-web.mjs', '--dist', PUB, '--source', tmp('pb-empty-')], FAKE_ENV);
+  ok(/no profile.json at the source/.test(r.stderr), 'A: a source without a profile is said out loud');
+
+  // scan-folder agrees, given the same generic words (--generic-from) and REVIEWED
+  const allow = join(tmp('pb-allow-'), 'reviewed.json');
+  writeFileSync(allow, JSON.stringify(REVIEWED));
+  const scanFolder = (dist) => node(['tools/safety/scan-folder.mjs', dist, '--source', fake, '--allow', allow, '--generic-from', REPO], FAKE_ENV);
+  const kinds = (s) => [...s.matchAll(/^  (\S+):\S+  ([a-z0-9 -]+?)  /gm)].map((m) => m[1] + ' ' + m[2]);
+  r = scanFolder(PUB);
+  const pubKinds = kinds(r.stderr); // the page's address must be in config.js (here a made-up one, which also looks random)
+  ok(pubKinds.includes('config.js apps script deployment') && pubKinds.every((k) => /^config\.js (apps script deployment|high-entropy string)$/.test(k)), 'A: scan-folder on the public build finds only the page address in config.js');
+  r = scanFolder(RAWP);
+  ok(kinds(r.stderr).some((k) => k === 'app.js merchant'), 'A: scan-folder on the planted plain build finds the merchant');
+
+  // ---- B: this install's own details
+  let main = REPO;
+  try { main = dirname(resolve(REPO, execFileSync('git', ['-C', REPO, 'rev-parse', '--git-common-dir'], { encoding: 'utf-8' }).trim())); } catch { /* not git */ }
+  if (existsSync(join(main, 'profile.json'))) {
+    const own = { TEMPLATE_PRIVATE_SOURCE: '', SCAN_EXTRA_TERMS: '' };
+    r = node(['tools/safety/scan-web.mjs', '--dist', PUB], own);
+    ok(r.status === 0, 'B: the public build scans to 0 on this install\'s own details (scan-web alone)');
+    if (r.status !== 0) console.error('  ' + (r.stderr.match(/^  .*$/gm) || []).map((l) => l.replace(/^  (\S+?):\d+/, '$1')).join(', '));
+    r = node(['tools/safety/scan-web.mjs', '--dist', RAW], own);
+    const n = +((/(\d+) finding\(s\)/.exec(r.stderr) || [])[1] || 0);
+    ok(r.status === 0 && n === 0, 'B: the plain build also scans to 0 on this install\'s own details (they are in her profile, not the code)');
+    console.log('public-build-test: on this install, plain build ' + n + ' finding(s), public build 0');
+  } else console.log('public-build-test: no profile.json at ' + main + ': part B skipped');
+} finally {
+  for (const d of temps) rmSync(d, { recursive: true, force: true });
+}
+
+console.log((fail ? 'PUBLIC_BUILD_TEST_FAIL ' : 'PUBLIC_BUILD_TEST_OK ') + pass + '/' + (pass + fail));
+process.exit(fail ? 1 : 0);

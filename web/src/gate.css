@@ -1,0 +1,46 @@
+/* The page's own screens (not in Telegram, expired, connect this device). Colours follow the dashboard's dark theme. */
+.gate { min-height: 70vh; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px 22px; text-align: center; }
+.gate h1 { font-size: 22px; font-weight: 700; margin: 0; }
+.gate p { font-size: 16px; line-height: 1.6; margin: 0; opacity: .82; }
+.gate .gnote { font-size: 14px; opacity: .65; }
+.gbtn { align-self: center; margin-top: 10px; min-height: 48px; min-width: 200px; padding: 0 24px; border: 0; border-radius: 14px;
+  font: inherit; font-size: 17px; font-weight: 600; color: #08090d; background: #e8eaf2; cursor: pointer; }
+.gbtn:disabled { opacity: .5; }
+.gbtn:focus-visible { outline: 3px solid #338ced; outline-offset: 3px; }
+
+/* ---------- inside Telegram, around the dashboard (shell.js) ---------- */
+/* Telegram reports its own safe areas; the dashboard's --sab takes the larger of the two */
+:root { --sab: max(env(safe-area-inset-bottom, 0px), var(--tg-safe-area-inset-bottom, 0px)); }
+body { min-height: var(--hk-vh, 100vh); }
+.sheet { max-height: calc(var(--hk-vh-now, 100vh) * .88); }
+/* the tab bar steps aside while the keyboard is up */
+.hk-typing nav, .hk-kb nav { opacity: 0; pointer-events: none; transform: translateY(24px); transition: opacity .15s, transform .15s; }
+/* the connected devices sheet */
+.hk-intro { margin: 2px 2px 12px; font-size: 14px; }
+.hk-dev { margin-bottom: 10px; padding: 14px; }
+.hk-dev p { margin: 6px 0 0; font-size: 14px; }
+.hk-dim { opacity: .7; }
+.hk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hk-row b { font-weight: 600; overflow-wrap: anywhere; }
+.hk-tag { flex: none; font-size: 12px; padding: 3px 9px; border-radius: 99px; background: rgba(51,140,237,.18); }
+.hk-btn { margin-top: 12px; min-height: 44px; width: 100%; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; background: transparent;
+  color: inherit; font: inherit; font-size: 15px; cursor: pointer; }
+.hk-btn.hk-armed { border-color: #e0605a; color: #ff8a84; }
+.hk-btn:disabled { opacity: .55; }
+.hk-btn:focus-visible { outline: 3px solid #338ced; outline-offset: 2px; }
+.hk-all { margin-top: 4px; }
+/* Telegram's own header and buttons sit over the top of the page in full screen: keep the content below them */
+body { padding-top: max(env(safe-area-inset-top, 0px), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))); }
+/* the keyboard: the sheet rises above it, and a message shows at the top instead of behind it */
+.sheet { bottom: var(--hk-kb-off, 0px); }
+.hk-typing .toast, .hk-kb .toast { top: calc(12px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)); bottom: auto; }
+/* the page behind an open sheet stays still */
+.hk-lock, .hk-lock body { overflow: hidden; overscroll-behavior: none; }
+/* the settings sheet: the alerts, then the devices */
+.hk-head { margin: 18px 2px 6px; font-weight: 600; color: var(--text-2); font-size: 13.5px; }
+.hk-head:first-child { margin-top: 2px; }
+.hk-set { display: flex; flex-direction: column; gap: 2px; }
+.hk-srow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; font-size: 14px; }
+.hk-srow input[type=checkbox] { width: 22px; height: 22px; flex: none; accent-color: var(--accent, #dcc08e); }
+.hk-srow.hk-sub { padding-inline-start: 14px; color: var(--text-2); font-size: 13px; }
+.hk-srow .inp { width: 92px; flex: none; margin: 0; text-align: center; }

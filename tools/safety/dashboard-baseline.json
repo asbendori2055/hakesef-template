@@ -1,0 +1,80 @@
+{
+ "date": "2026-12-19",
+ "results": [
+  {
+   "ds": "empty",
+   "tab": "month",
+   "fails": []
+  },
+  {
+   "ds": "empty",
+   "tab": "budget",
+   "fails": []
+  },
+  {
+   "ds": "empty",
+   "tab": "year",
+   "fails": []
+  },
+  {
+   "ds": "empty",
+   "tab": "macro",
+   "fails": []
+  },
+  {
+   "ds": "empty",
+   "tab": "assets",
+   "fails": []
+  },
+  {
+   "ds": "sparse",
+   "tab": "month",
+   "fails": []
+  },
+  {
+   "ds": "sparse",
+   "tab": "budget",
+   "fails": []
+  },
+  {
+   "ds": "sparse",
+   "tab": "year",
+   "fails": []
+  },
+  {
+   "ds": "sparse",
+   "tab": "macro",
+   "fails": []
+  },
+  {
+   "ds": "sparse",
+   "tab": "assets",
+   "fails": []
+  },
+  {
+   "ds": "full",
+   "tab": "month",
+   "fails": []
+  },
+  {
+   "ds": "full",
+   "tab": "budget",
+   "fails": []
+  },
+  {
+   "ds": "full",
+   "tab": "year",
+   "fails": []
+  },
+  {
+   "ds": "full",
+   "tab": "macro",
+   "fails": []
+  },
+  {
+   "ds": "full",
+   "tab": "assets",
+   "fails": []
+  }
+ ]
+}

@@ -1,0 +1,507 @@
+{
+  "version": 1,
+  "note": "רשימת ברירת מחדל כללית לתבנית. נכתבה מאפס, לא מבוססת על נתונים של אף אדם. הצבעים נבדקו מול רקע #12141c (ניגודיות 4.6 ומעלה).",
+  "background": "#12141c",
+  "groups": [
+    {
+      "name": "דיור",
+      "counted": true,
+      "order": 1
+    },
+    {
+      "name": "רכב",
+      "counted": true,
+      "order": 2
+    },
+    {
+      "name": "חיות מחמד",
+      "counted": true,
+      "order": 3
+    },
+    {
+      "name": "שוטף",
+      "counted": true,
+      "order": 4
+    },
+    {
+      "name": "הכנסות",
+      "counted": true,
+      "order": 5
+    },
+    {
+      "name": "פנימי",
+      "counted": false,
+      "order": 6,
+      "note": "תנועות פנימיות: לא נספרות כהוצאה ולא כהכנסה"
+    },
+    {
+      "name": "אחר",
+      "counted": true,
+      "order": 7
+    }
+  ],
+  "categories": [
+    {
+      "name": "שכירות",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#499fdf",
+      "icon": "home",
+      "emoji": "🏠"
+    },
+    {
+      "name": "ארנונה",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#9dc5fb",
+      "icon": "building-2",
+      "emoji": "🏢"
+    },
+    {
+      "name": "חשמל",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#7195ef",
+      "icon": "zap",
+      "emoji": "⚡"
+    },
+    {
+      "name": "מים",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#5f86f2",
+      "icon": "droplet",
+      "emoji": "💧"
+    },
+    {
+      "name": "גז",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#b4b4ff",
+      "icon": "flame",
+      "emoji": "🔥"
+    },
+    {
+      "name": "ועד בית",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#8b73f5",
+      "icon": "users",
+      "emoji": "🏘️"
+    },
+    {
+      "name": "אינטרנט וטלוויזיה",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#a35ce6",
+      "icon": "wifi",
+      "emoji": "📶"
+    },
+    {
+      "name": "ביטוח דירה",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#c59dfb",
+      "icon": "shield-home",
+      "emoji": "🔐"
+    },
+    {
+      "name": "תחזוקה וריהוט",
+      "group": "דיור",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#b971ef",
+      "icon": "sofa",
+      "emoji": "🛋️"
+    },
+    {
+      "name": "דלק",
+      "group": "רכב",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#e05252",
+      "icon": "fuel",
+      "emoji": "⛽"
+    },
+    {
+      "name": "ביטוח רכב",
+      "group": "רכב",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#fbaa9d",
+      "icon": "shield-car",
+      "emoji": "🛡️"
+    },
+    {
+      "name": "טסט ורישוי",
+      "group": "רכב",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#ef9571",
+      "icon": "clipboard-check",
+      "emoji": "📋"
+    },
+    {
+      "name": "טיפולים ותיקונים",
+      "group": "רכב",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#df8949",
+      "icon": "wrench",
+      "emoji": "🔧"
+    },
+    {
+      "name": "חניה וכבישי אגרה",
+      "group": "רכב",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#fbd39d",
+      "icon": "parking",
+      "emoji": "🅿️"
+    },
+    {
+      "name": "קנסות",
+      "group": "רכב",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#efcb71",
+      "icon": "alert-triangle",
+      "emoji": "⚠️"
+    },
+    {
+      "name": "אוכל וציוד לחיות מחמד",
+      "group": "חיות מחמד",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#b852e0",
+      "icon": "bone",
+      "emoji": "🦴"
+    },
+    {
+      "name": "וטרינר ותרופות",
+      "group": "חיות מחמד",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#ee9dfb",
+      "icon": "stethoscope",
+      "emoji": "🩺"
+    },
+    {
+      "name": "ביטוח ורישוי חיות מחמד",
+      "group": "חיות מחמד",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#ef71ef",
+      "icon": "tag",
+      "emoji": "🏷️"
+    },
+    {
+      "name": "פנסיון ומטפלים",
+      "group": "חיות מחמד",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#df49c9",
+      "icon": "paw",
+      "emoji": "🐾"
+    },
+    {
+      "name": "סופר",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#dfc949",
+      "icon": "shopping-cart",
+      "emoji": "🛒"
+    },
+    {
+      "name": "מסעדות ובתי קפה",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#fbfb9d",
+      "icon": "utensils",
+      "emoji": "🍽️",
+      "nofix": true
+    },
+    {
+      "name": "תחבורה ציבורית ומוניות",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#ddef71",
+      "icon": "bus",
+      "emoji": "🚌"
+    },
+    {
+      "name": "בריאות ופארם",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#b4df49",
+      "icon": "pill",
+      "emoji": "💊"
+    },
+    {
+      "name": "ביגוד",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#d3fb9d",
+      "icon": "shirt",
+      "emoji": "👕"
+    },
+    {
+      "name": "פנאי",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#a7ef71",
+      "icon": "ticket",
+      "emoji": "🎟️"
+    },
+    {
+      "name": "מנויים ודיגיטל",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#74df49",
+      "icon": "repeat",
+      "emoji": "🔁"
+    },
+    {
+      "name": "מתנות",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#aafb9d",
+      "icon": "gift",
+      "emoji": "🎁"
+    },
+    {
+      "name": "סלולר",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#71ef71",
+      "icon": "smartphone",
+      "emoji": "📱"
+    },
+    {
+      "name": "קניות כלליות ואונליין",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#49df5e",
+      "icon": "package",
+      "emoji": "📦"
+    },
+    {
+      "name": "טיפוח",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#9dfbb8",
+      "icon": "sparkles",
+      "emoji": "💅"
+    },
+    {
+      "name": "חופשות ונסיעות",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#71efa7",
+      "icon": "plane",
+      "emoji": "✈️"
+    },
+    {
+      "name": "ביטוח בריאות וחיים",
+      "group": "שוטף",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#49df9f",
+      "icon": "heart-pulse",
+      "emoji": "❤️"
+    },
+    {
+      "name": "משכורת",
+      "group": "הכנסות",
+      "kind": "income",
+      "counted": true,
+      "fixed": true,
+      "color": "#9dfbe0",
+      "icon": "briefcase",
+      "emoji": "💼",
+      "role": "salary"
+    },
+    {
+      "name": "החזרים וזיכויים",
+      "group": "הכנסות",
+      "kind": "income",
+      "counted": true,
+      "fixed": false,
+      "color": "#49dfdf",
+      "icon": "undo",
+      "emoji": "↩️",
+      "role": "health-refund"
+    },
+    {
+      "name": "ריבית ודיבידנד",
+      "group": "הכנסות",
+      "kind": "income",
+      "counted": true,
+      "fixed": false,
+      "color": "#9deefb",
+      "icon": "percent",
+      "emoji": "📈",
+      "role": "interest"
+    },
+    {
+      "name": "הכנסות נוספות",
+      "group": "הכנסות",
+      "kind": "income",
+      "counted": true,
+      "fixed": false,
+      "color": "#71cbef",
+      "icon": "plus-circle",
+      "emoji": "➕",
+      "role": "transfer-in",
+      "onDebit": "מיסים ואגרות"
+    },
+    {
+      "name": "חיוב כרטיס אשראי",
+      "group": "פנימי",
+      "kind": "internal",
+      "counted": false,
+      "fixed": true,
+      "color": "#9aa3b5",
+      "icon": "credit-card",
+      "emoji": "💳",
+      "role": "card-charge"
+    },
+    {
+      "name": "העברה בין חשבונות",
+      "group": "פנימי",
+      "kind": "internal",
+      "counted": false,
+      "fixed": false,
+      "color": "#b4bac6",
+      "icon": "arrow-left-right",
+      "emoji": "🔄",
+      "role": "transfer"
+    },
+    {
+      "name": "חיסכון והשקעות",
+      "group": "פנימי",
+      "kind": "internal",
+      "counted": false,
+      "fixed": false,
+      "color": "#6f7fa8",
+      "icon": "piggy-bank",
+      "emoji": "🐖",
+      "role": "savings"
+    },
+    {
+      "name": "עמלות בנק",
+      "group": "אחר",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#fb9de0",
+      "icon": "receipt",
+      "emoji": "🧾",
+      "role": "bank-fees"
+    },
+    {
+      "name": "מזומן",
+      "group": "אחר",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#ef71b9",
+      "icon": "banknote",
+      "emoji": "💵"
+    },
+    {
+      "name": "העברות בביט ופייבוקס",
+      "group": "אחר",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#df4989",
+      "icon": "send",
+      "emoji": "📲",
+      "role": "transfer-out"
+    },
+    {
+      "name": "ביטוחים (לשיוך)",
+      "group": "אחר",
+      "kind": "expense",
+      "counted": true,
+      "fixed": true,
+      "color": "#fb9db8",
+      "icon": "shield-question",
+      "emoji": "☂️"
+    },
+    {
+      "name": "מיסים ואגרות",
+      "group": "אחר",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#ef7183",
+      "icon": "scale",
+      "emoji": "⚖️",
+      "role": "tax"
+    },
+    {
+      "name": "לא מסווג",
+      "group": "אחר",
+      "kind": "expense",
+      "counted": true,
+      "fixed": false,
+      "color": "#8c8f96",
+      "icon": "help-circle",
+      "emoji": "❓"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "displayName": "השם שיוצג",
+  "ownNames": ["השם המלא כמו שהוא מופיע בהעברות בבנק (שם פרטי ומשפחה)"],
+  "nameFixes": [["שם שהבנק חותך", "השם המלא"]],
+  "root": "",
+  "accounts": [
+    { "id": "bank-1", "kind": "bank", "source": "עו\"ש One Zero", "institution": "ONE_ZERO" },
+    { "id": "bank-2", "kind": "bank", "source": "עו\"ש בנק נוסף", "institution": "OTHER_BANK", "via": "connector" },
+    { "id": "card-1", "kind": "card", "company": "isracard", "source": "ישראכרט", "last4": "0000", "billing": "monthly", "billingDay": 10, "closingDay": null, "paidFrom": "bank-1" },
+    { "id": "card-2", "kind": "card", "company": "max", "source": "מקס", "last4": "0000", "billing": "immediate", "billingDay": null, "closingDay": null, "paidFrom": "bank-1" }
+  ],
+  "features": {
+    "oneZeroConnector": false,
+    "holdings": false,
+    "moneyMarketFund": null,
+    "creditOffers": false,
+    "allowance": false,
+    "household": false
+  },
+  "household": { "housing": null, "car": null, "dog": null },
+  "categories": { "file": "config/categories.json", "starterRules": "config/starter-rules.csv" },
+  "privateCategories": []
+}
